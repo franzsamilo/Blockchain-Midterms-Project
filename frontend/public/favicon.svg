@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" fill="#0a0a0a"/>
+  <rect x="4" y="4" width="120" height="120" fill="none" stroke="#00ff88" stroke-width="6"/>
+  <!-- T letter -->
+  <rect x="24" y="28" width="80" height="14" fill="#00ff88"/>
+  <rect x="50" y="28" width="28" height="76" fill="#00ff88"/>
+  <!-- Neon glow effect via overlapping shapes -->
+  <rect x="24" y="28" width="80" height="14" fill="#00ff88" opacity="0.3" filter="url(#glow)"/>
+  <rect x="50" y="28" width="28" height="76" fill="#00ff88" opacity="0.3" filter="url(#glow)"/>
+  <!-- Corner accents -->
+  <rect x="4" y="4" width="16" height="4" fill="#ff0066"/>
+  <rect x="108" y="120" width="16" height="4" fill="#00ccff"/>
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+</svg>
