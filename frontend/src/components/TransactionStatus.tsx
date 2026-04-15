@@ -13,6 +13,7 @@ export default function TransactionStatus({
 
   return (
     <div className={`tx-toast ${txState.status}`}>
+      {txState.status === "pending" && <div className="tx-progress" />}
       <div className="tx-toast-content">
         <div className="tx-icon">
           {txState.status === "pending" && <span className="spinner" />}
@@ -28,7 +29,7 @@ export default function TransactionStatus({
               rel="noopener noreferrer"
               className="tx-link"
             >
-              View on Etherscan
+              VIEW ON ETHERSCAN &rarr;
             </a>
           )}
         </div>

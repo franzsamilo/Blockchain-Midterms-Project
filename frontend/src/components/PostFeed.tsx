@@ -36,15 +36,12 @@ export default function PostFeed({
   if (posts.length === 0) {
     return (
       <div className="empty-feed">
-        <pre className="ascii-art">{`
-  ╔═══════════════════════════╗
-  ║                           ║
-  ║     NO POSTS YET          ║
-  ║                           ║
-  ║  Be the first to post.    ║
-  ║                           ║
-  ╚═══════════════════════════╝
-        `}</pre>
+        <div className="glitch-empty-text" data-text="NO POSTS YET">
+          NO POSTS YET
+        </div>
+        <div className="blinking-prompt">
+          &gt; waiting for first post<span className="cursor">_</span>
+        </div>
       </div>
     );
   }

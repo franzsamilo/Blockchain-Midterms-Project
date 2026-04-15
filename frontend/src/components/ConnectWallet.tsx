@@ -2,6 +2,7 @@ interface ConnectWalletProps {
   account: string | null;
   isConnected: boolean;
   connectWallet: () => Promise<void>;
+  hasMetaMask: boolean;
 }
 
 function truncateAddress(address: string): string {
@@ -12,6 +13,7 @@ export default function ConnectWallet({
   account,
   isConnected,
   connectWallet,
+  hasMetaMask,
 }: ConnectWalletProps) {
   const handleCopy = () => {
     if (account) {
@@ -32,9 +34,13 @@ export default function ConnectWallet({
   }
 
   return (
-    <button onClick={connectWallet} className="connect-btn">
+    <button
+      onClick={hasMetaMask ? connectWallet : undefined}
+      className="connect-btn"
+      disabled={!hasMetaMask}
+    >
       <span className="scan-line" />
-      CONNECT WALLET
+      {hasMetaMask ? "CONNECT WALLET" : "NO WALLET"}
     </button>
   );
 }

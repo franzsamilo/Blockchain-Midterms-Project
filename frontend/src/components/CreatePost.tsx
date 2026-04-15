@@ -54,7 +54,7 @@ export default function CreatePost({
         onClick={() => setIsOpen(!isOpen)}
         className="toggle-create-btn"
       >
-        {isOpen ? "CLOSE" : "+ NEW POST"}
+        {isOpen ? "[ CLOSE ]" : "[ + NEW POST ]"}
       </button>
 
       {isOpen && (
@@ -68,7 +68,7 @@ export default function CreatePost({
                 setImageUrl(e.target.value);
                 setImageError(false);
               }}
-              placeholder="https://picsum.photos/400/300"
+              placeholder="https://picsum.photos/600/400"
               disabled={submitting}
             />
           </div>
@@ -77,6 +77,7 @@ export default function CreatePost({
             <div className="image-preview">
               {imageError ? (
                 <div className="image-fallback">
+                  <div className="static-noise" />
                   <span>IMAGE FAILED TO LOAD</span>
                 </div>
               ) : (

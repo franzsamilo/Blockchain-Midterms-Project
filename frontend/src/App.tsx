@@ -1,3 +1,4 @@
+import { useState, useEffect, useRef } from "react";
 import { useWallet } from "@/hooks/useWallet";
 import { useContract } from "@/hooks/useContract";
 import { usePosts } from "@/hooks/usePosts";
@@ -8,6 +9,8 @@ import CreatePost from "@/components/CreatePost";
 import PostFeed from "@/components/PostFeed";
 import EarningsDisplay from "@/components/EarningsDisplay";
 import TransactionStatus from "@/components/TransactionStatus";
+
+const LOGO_LETTERS = "TIPPOST".split("");
 
 export default function App() {
   const { account, provider, signer, isConnected, connectWallet, chainId } =
@@ -22,22 +25,77 @@ export default function App() {
     resetTransaction,
   } = useTransactionStatus();
 
+  const [badgePulse, setBadgePulse] = useState(false);
+  const prevPostCount = useRef(posts.length);
+
+  const hasMetaMask = typeof window.ethereum !== "undefined";
+
+  useEffect(() => {
+    if (posts.length > prevPostCount.current) {
+      setBadgePulse(true);
+      const timer = setTimeout(() => setBadgePulse(false), 500);
+      prevPostCount.current = posts.length;
+      return () => clearTimeout(timer);
+    }
+    prevPostCount.current = posts.length;
+  }, [posts.length]);
+
   return (
     <NetworkGuard chainId={chainId} isConnected={isConnected}>
+      {/* Animated background */}
+      <div className="bg-grid">
+        <div className="bg-orb" />
+        <div className="bg-orb" />
+        <div className="bg-orb" />
+      </div>
+
       <div className="app">
         <header className="header">
-          <h1 className="logo">TIPPOST</h1>
+          <div className="header-left">
+            <h1 className="logo">
+              {LOGO_LETTERS.map((letter, i) => (
+                <span
+                  key={i}
+                  className="logo-letter"
+                  style={{ animationDelay: `${i * 0.07}s` }}
+                >
+                  {letter}
+                </span>
+              ))}
+            </h1>
+            {posts.length > 0 && (
+              <span
+                className={`post-count-badge ${badgePulse ? "pulse" : ""}`}
+              >
+                {posts.length} {posts.length === 1 ? "POST" : "POSTS"}
+              </span>
+            )}
+          </div>
           <div className="header-right">
             <EarningsDisplay readContract={readContract} account={account} />
             <ConnectWallet
               account={account}
               isConnected={isConnected}
               connectWallet={connectWallet}
+              hasMetaMask={hasMetaMask}
             />
           </div>
         </header>
 
-        <main className="main">
+        {!hasMetaMask && (
+          <div className="metamask-banner">
+            METAMASK REQUIRED &mdash;{" "}
+            <a
+              href="https://metamask.io/download/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              INSTALL HERE
+            </a>
+          </div>
+        )}
+
+        <main className={`main ${!hasMetaMask ? "has-banner" : ""}`}>
           <CreatePost
             writeContract={writeContract}
             isConnected={isConnected}

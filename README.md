@@ -4,8 +4,8 @@ A pay-to-like social dApp on Ethereum Sepolia testnet. Users post images with ca
 
 ## Live Demo
 
-- **Frontend:** [TODO: add Vercel/Netlify URL]
-- **Contract:** [TODO: add Sepolia Etherscan link]
+- **Frontend:** [TODO: add Vercel/Netlify URL after deployment]
+- **Contract:** [0xDEcA3d51aA271e68345Ae63FB058e2092ec2e40e](https://sepolia.etherscan.io/address/0xDEcA3d51aA271e68345Ae63FB058e2092ec2e40e)
 
 ## Tech Stack
 

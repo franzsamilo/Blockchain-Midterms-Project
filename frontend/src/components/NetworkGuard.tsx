@@ -28,7 +28,10 @@ export default function NetworkGuard({
       <div className="network-overlay">
         <div className="network-modal">
           <h2>WRONG NETWORK</h2>
-          <p>Please switch to Sepolia testnet to use TipPost.</p>
+          <p>
+            You are not connected to Sepolia testnet. Please switch networks to
+            use TipPost.
+          </p>
           <button onClick={switchNetwork} className="switch-btn">
             SWITCH TO SEPOLIA
           </button>
