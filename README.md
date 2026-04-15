@@ -169,3 +169,11 @@ npx hardhat test
 - `.env` and `.env.local` are in `.gitignore`
 - Uses a separate development wallet (never use main wallet with real funds)
 - ETH transfers use `.call{value}` (recommended over `.transfer()`)
+
+## Screenshots
+<img width="2553" height="1240" alt="Screenshot 2026-04-15 232848" src="https://github.com/user-attachments/assets/266a9147-3c90-46bf-8f5d-3425fb8869a9" />
+<img width="2557" height="1222" alt="Screenshot 2026-04-15 232804" src="https://github.com/user-attachments/assets/0fbbfba7-3fa7-4202-a8f5-99339ac2fac2" />
+<img width="2557" height="1253" alt="Screenshot 2026-04-15 232644" src="https://github.com/user-attachments/assets/de4031a2-c741-4447-bef7-ca629d261ea2" />
+<img width="2548" height="1248" alt="Screenshot 2026-04-15 232541" src="https://github.com/user-attachments/assets/afb138c1-fb09-4703-ad17-3003399a63bd" />
+<img width="2556" height="1312" alt="Screenshot 2026-04-15 232417" src="https://github.com/user-attachments/assets/304c9de5-8717-427f-a8ab-70233346f118" />
+<img width="2559" height="1378" alt="Screenshot 2026-04-15 232323" src="https://github.com/user-attachments/assets/9bb57b43-9df1-4907-abdc-4faf9f81af7f" />
