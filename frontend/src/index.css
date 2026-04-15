@@ -1371,6 +1371,167 @@ button:active:not(:disabled) {
 }
 
 /* ============================
+   WALLET DOT INDICATOR
+   ============================ */
+.wallet-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--neon-green);
+  margin-right: 8px;
+  box-shadow: 0 0 6px var(--neon-green);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--neon-green); }
+  50% { opacity: 0.5; box-shadow: 0 0 2px var(--neon-green); }
+}
+
+/* ============================
+   CHARACTER COUNTER
+   ============================ */
+.char-count {
+  float: right;
+  font-size: 0.6rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+}
+
+.char-count.over-limit {
+  color: var(--danger);
+}
+
+/* ============================
+   FOOTER
+   ============================ */
+.app-footer {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 60px auto 0;
+  padding: 0 16px 32px;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-top: 1px solid var(--border-brutal);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--neon-green);
+  letter-spacing: 3px;
+}
+
+.footer-sep {
+  color: var(--border-brutal);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+}
+
+.footer-tagline {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-tech {
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  color: var(--text-secondary);
+  letter-spacing: 2px;
+  opacity: 0.6;
+}
+
+.footer-bar {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--neon-green),
+    var(--neon-blue),
+    var(--neon-pink),
+    transparent
+  );
+  opacity: 0.4;
+}
+
+/* ============================
+   SCROLL TO TOP
+   ============================ */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 150;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+  border: 2px solid var(--border-brutal);
+  color: var(--neon-green);
+  font-size: 1.2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.scroll-top-btn.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.scroll-top-btn:hover {
+  border-color: var(--neon-green);
+  box-shadow: 0 0 16px #00ff8833;
+  background: var(--bg-card-hover);
+}
+
+.scroll-top-arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.scroll-top-btn:hover .scroll-top-arrow {
+  transform: translateY(-2px);
+}
+
+/* ============================
+   FOCUS VISIBLE STYLES
+   ============================ */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--neon-green);
+  outline-offset: 2px;
+}
+
+/* ============================
    RESPONSIVE
    ============================ */
 @media (max-width: 640px) {
@@ -1414,5 +1575,27 @@ button:active:not(:disabled) {
 
   .post-timestamp {
     display: none;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .footer-brand {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .footer-sep {
+    display: none;
+  }
+
+  .scroll-top-btn {
+    bottom: 12px;
+    left: 12px;
+    width: 40px;
+    height: 40px;
   }
 }

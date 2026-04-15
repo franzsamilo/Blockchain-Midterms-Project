@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useWallet } from "@/hooks/useWallet";
 import { useContract } from "@/hooks/useContract";
 import { usePosts } from "@/hooks/usePosts";
@@ -26,10 +26,12 @@ export default function App() {
   } = useTransactionStatus();
 
   const [badgePulse, setBadgePulse] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const prevPostCount = useRef(posts.length);
 
   const hasMetaMask = typeof window.ethereum !== "undefined";
 
+  // Badge pulse on new post
   useEffect(() => {
     if (posts.length > prevPostCount.current) {
       setBadgePulse(true);
@@ -39,6 +41,32 @@ export default function App() {
     }
     prevPostCount.current = posts.length;
   }, [posts.length]);
+
+  // Dynamic page title
+  useEffect(() => {
+    if (txState.status === "pending") {
+      document.title = "Processing... — TIPPOST";
+    } else if (txState.status === "success") {
+      document.title = "Success! — TIPPOST";
+    } else if (posts.length > 0) {
+      document.title = `(${posts.length}) TIPPOST — Pay-to-Like Social dApp`;
+    } else {
+      document.title = "TIPPOST — Pay-to-Like Social dApp";
+    }
+  }, [txState.status, posts.length]);
+
+  // Scroll-to-top visibility
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 400);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToTop = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
 
   return (
     <NetworkGuard chainId={chainId} isConnected={isConnected}>
@@ -52,7 +80,7 @@ export default function App() {
       <div className="app">
         <header className="header">
           <div className="header-left">
-            <h1 className="logo">
+            <h1 className="logo" title="TIPPOST — Pay-to-Like Social dApp">
               {LOGO_LETTERS.map((letter, i) => (
                 <span
                   key={i}
@@ -114,6 +142,31 @@ export default function App() {
             onTxError={errorTransaction}
           />
         </main>
+
+        {/* Footer */}
+        <footer className="app-footer">
+          <div className="footer-content">
+            <div className="footer-brand">
+              <span className="footer-logo">TIPPOST</span>
+              <span className="footer-sep">//</span>
+              <span className="footer-tagline">Pay-to-Like Social dApp on Sepolia</span>
+            </div>
+            <div className="footer-links">
+              <span className="footer-tech">SOLIDITY + REACT + ETHERS.JS</span>
+            </div>
+          </div>
+          <div className="footer-bar" />
+        </footer>
+
+        {/* Scroll-to-top */}
+        <button
+          className={`scroll-top-btn ${showScrollTop ? "visible" : ""}`}
+          onClick={scrollToTop}
+          aria-label="Scroll to top"
+          title="Back to top"
+        >
+          <span className="scroll-top-arrow">&uarr;</span>
+        </button>
 
         <TransactionStatus txState={txState} onClose={resetTransaction} />
       </div>

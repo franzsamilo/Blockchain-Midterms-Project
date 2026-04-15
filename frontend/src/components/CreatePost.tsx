@@ -91,12 +91,18 @@ export default function CreatePost({
           )}
 
           <div className="form-group">
-            <label>CAPTION</label>
+            <label>
+              CAPTION
+              <span className={`char-count ${caption.length > 280 ? "over-limit" : ""}`}>
+                {caption.length}/280
+              </span>
+            </label>
             <textarea
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
               placeholder="Write something..."
               rows={3}
+              maxLength={280}
               disabled={submitting}
             />
           </div>

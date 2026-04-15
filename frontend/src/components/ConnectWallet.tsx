@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 interface ConnectWalletProps {
   account: string | null;
   isConnected: boolean;
@@ -15,21 +17,29 @@ export default function ConnectWallet({
   connectWallet,
   hasMetaMask,
 }: ConnectWalletProps) {
+  const [showCopied, setShowCopied] = useState(false);
+
   const handleCopy = () => {
     if (account) {
       navigator.clipboard.writeText(account);
+      setShowCopied(true);
+      setTimeout(() => setShowCopied(false), 1500);
     }
   };
 
   if (isConnected && account) {
     return (
-      <button
-        onClick={handleCopy}
-        className="wallet-address"
-        title="Click to copy address"
-      >
-        {truncateAddress(account)}
-      </button>
+      <div className="copy-wrapper">
+        <button
+          onClick={handleCopy}
+          className="wallet-address"
+          title="Click to copy address"
+        >
+          <span className="wallet-dot" />
+          {truncateAddress(account)}
+        </button>
+        {showCopied && <span className="copy-tooltip">COPIED!</span>}
+      </div>
     );
   }
 
